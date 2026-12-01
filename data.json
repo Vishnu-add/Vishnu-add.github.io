@@ -193,13 +193,13 @@
    {
     "date": "JAN 2026 , PRESENT",
     "role": "University Research Assistant",
-    "org": "ACPS Lab, University of Agder (UiA), Grimstad, Norway",
+    "org": "CAIR, University of Agder (UiA), Grimstad, Norway",
     "logo": "UiA",
     "bullets": [
-     "Research on interpretable and distributed learning with Tsetlin Machines, and lightweight perception for edge and robotic platforms.",
-     "Authored two papers for ISTM 2026 and co-authored a third; first-authored paper “Clause Sanitization for Compact and Interpretable Tsetlin Machines” was accepted.",
-     "Submitted a paper to IEEE Transactions on Artificial Intelligence (TAI).",
-     "Supervisor: Prof. Linga Reddy Cenkeramaddi."
+     "Research on interpretable and distributed learning with Tsetlin Machines.",
+     "Accepted conference paper at ISTM 2026 entitled “Clause Sanitization for Compact and Interpretable Tsetlin Machines”.",
+     "Submitted a paper to IEEE Transactions on Artificial Intelligence (TAI) entitled “FP-CoTM: Feature-Partitioned Composite Tsetlin Machines for Distributed Interpretable Learning”.",
+     "Supervisor: Prof. Linga Reddy Cenkeramaddi and Prof. Ole Christoffer Granmo."
     ]
    },
    {
