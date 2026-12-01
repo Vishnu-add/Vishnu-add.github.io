@@ -645,15 +645,14 @@
   function renderCard() {
     var LI = 'https://www.linkedin.com/in/a-vishnu-vardhan', docs = D.site.docs, r = D.research;
     document.title = 'Profile card — Vishnu Vardhan Addanki Tirumala';
-    var chips = ['Vision-language models', 'Interpretable ML', 'Edge AI', 'Agentic systems'].map(function (c) { return '<span class="chip">' + c + '</span>'; }).join('');
-    var rows = [['mail', D.contact.email], ['link', 'vishnu-add.github.io'], ['github', 'github.com/Vishnu-add'], ['linkedin', 'linkedin.com/in/a-vishnu-vardhan']].map(function (x) {
+    var rows = [['mail', D.contact.email], ['link', 'vishnu-add.github.io'], ['linkedin', 'linkedin.com/in/a-vishnu-vardhan'], ['github', 'github.com/Vishnu-add']].map(function (x) {
       return '<div class="bc-row">' + svgIcon(x[0]).replace('<svg', '<svg fill="currentColor"') + '<span>' + x[1] + '</span></div>';
     }).join('');
     var card = '<div class="bcard tilt"><div class="bc-glow"></div>' +
       '<div class="bc-photo"><img src="assets/vishnu.jpg" alt="Portrait of Vishnu Vardhan Addanki Tirumala" width="640" height="640"></div>' +
-      '<div class="bc-main"><div class="bc-id"><div><div class="eyebrow">Profile card</div><h1>Vishnu Vardhan Addanki&nbsp;Tirumala</h1></div></div>' +
-      '<p class="bc-role">AI researcher &amp; engineer<br><span>Masters in AI &amp; Data Science · University Research Assistant<br>Exchange at University of Agder (UiA) · Grimstad, Norway</span></p>' +
-      '<div class="chips bc-chips">' + chips + '</div><div class="bc-rows">' + rows + '</div></div>' +
+      '<div class="bc-main"><div class="bc-id"><div><h1>Vishnu Vardhan Addanki&nbsp;Tirumala</h1></div></div>' +
+      '<p class="bc-role">Masters in AI &amp; Data Science<br><span>Indian Institute of Information Technology Design &amp; Manufacturing (IIITDM) Kurnool, India<br>Exchange at University of Agder (UiA), Norway</span></p>' +
+      '<div class="bc-rows">' + rows + '</div></div>' +
       '<a class="bc-qr" href="' + LI + '" target="_blank" rel="noopener" aria-label="Open LinkedIn profile"><div class="qr-tile"><img src="assets/linkedin-qr.svg" alt="QR code for linkedin.com/in/a-vishnu-vardhan" width="190" height="190"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="qr-scan"></b></div>' +
       '<span>Scan to connect on <strong>LinkedIn</strong></span></a></div>';
     var actions = '<div class="cta bc-actions"><a class="btn primary" href="' + LI + '" target="_blank" rel="noopener">' + svgIcon('linkedin').replace('<svg', '<svg fill="currentColor"') + 'Open LinkedIn</a>' +
