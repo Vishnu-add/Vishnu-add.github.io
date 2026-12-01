@@ -546,7 +546,7 @@
 
     var c = D.contact;
     var contact = '<section id="contact"><div class="wrap"><div class="contact rv"><h2>Contact</h2><p><b>' + c.heading + '.</b> ' + c.text + '</p>' +
-      '<div class="cta"><a class="btn primary" href="mailto:' + c.email + '?subject=Hello%20Vishnu">Email me →</a><a class="btn" href="' + docs.cv + '" target="_blank" rel="noopener">CV</a><a class="btn" href="card.html">Profile card</a></div>' +
+      '<div class="cta"><a class="btn primary" href="mailto:' + c.email + '?subject=Hello%20Vishnu">Email me →</a><a class="btn" href="' + docs.cv + '" target="_blank" rel="noopener">CV</a><a class="btn" href="card.html">Profile</a></div>' +
       '<div class="soc">' + c.links.filter(function (l) { return l.label !== 'Email'; }).map(function (l) {
         return '<a href="' + l.href + '" target="_blank" rel="noopener">' + svgIcon(l.label.toLowerCase()) + l.label + '</a>';
       }).join('') + '</div></div></div></section>';
@@ -641,52 +641,19 @@
     document.addEventListener('keydown', function (e) { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') lb.classList.remove('open'); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
   }
 
-  /* ------------------------------------------------- profile / business card */
+  /* ------------------------------------------------- profile page */
   function renderCard() {
-    var LI = 'https://www.linkedin.com/in/a-vishnu-vardhan', docs = D.site.docs, r = D.research;
-    document.title = 'Profile card — Vishnu Vardhan Addanki Tirumala';
-    var chips = ['Vision-language models', 'Interpretable ML', 'Edge AI', 'Agentic systems'].map(function (c) { return '<span class="chip">' + c + '</span>'; }).join('');
-    var rows = [['mail', D.contact.email], ['link', 'vishnu-add.github.io'], ['github', 'github.com/Vishnu-add'], ['linkedin', 'linkedin.com/in/a-vishnu-vardhan']].map(function (x) {
-      return '<div class="bc-row">' + svgIcon(x[0]).replace('<svg', '<svg fill="currentColor"') + '<span>' + x[1] + '</span></div>';
-    }).join('');
-    var card = '<div class="bcard tilt"><div class="bc-glow"></div>' +
-      '<div class="bc-photo"><img src="assets/vishnu.jpg" alt="Portrait of Vishnu Vardhan Addanki Tirumala" width="640" height="640"></div>' +
-      '<div class="bc-main"><div class="bc-id"><div><div class="eyebrow">Profile card</div><h1>Vishnu Vardhan Addanki&nbsp;Tirumala</h1></div></div>' +
-      '<p class="bc-role">AI researcher &amp; engineer<br><span>Masters in AI &amp; Data Science · University Research Assistant<br>Exchange at University of Agder (UiA) · Grimstad, Norway</span></p>' +
-      '<div class="chips bc-chips">' + chips + '</div><div class="bc-rows">' + rows + '</div></div>' +
-      '<a class="bc-qr" href="' + LI + '" target="_blank" rel="noopener" aria-label="Open LinkedIn profile"><div class="qr-tile"><img src="assets/linkedin-qr.svg" alt="QR code for linkedin.com/in/a-vishnu-vardhan" width="190" height="190"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b class="qr-scan"></b></div>' +
-      '<span>Scan to connect on <strong>LinkedIn</strong></span></a></div>';
-    var actions = '<div class="cta bc-actions"><a class="btn primary" href="' + LI + '" target="_blank" rel="noopener">' + svgIcon('linkedin').replace('<svg', '<svg fill="currentColor"') + 'Open LinkedIn</a>' +
-      '<button class="btn" id="vcf" type="button">Save contact (.vcf)</button><button class="btn" id="copyli" type="button">Copy LinkedIn link</button>' +
-      '<a class="btn" href="' + docs.cv + '" target="_blank" rel="noopener">CV</a></div>';
-    var research = r.items.map(function (i) {
-      return '<div class="mini"><span class="badge ' + i.status + '"><i></i>' + i.statusLabel + '</span><b style="margin-top:8px">' + i.title + '</b><p>' + i.kind + '</p></div>';
-    }).join('');
-    var slim = function (it) { return { date: it.date, role: it.role, org: it.org, logo: it.logo, bullets: [] }; };
-    var skills = D.skills.groups.map(function (g) { return '<div class="sk"><h4>' + g.category + '</h4><div class="chips">' + g.items.map(function (i) { return '<span class="chip">' + i + '</span>'; }).join('') + '</div></div>'; }).join('');
-    var links = D.contact.links.map(function (l) { return '<a class="chip" href="' + l.href + '" target="_blank" rel="noopener">' + l.label + '</a>'; }).join('');
-    $('#app').innerHTML = '<div class="wrap page-pad card-page">' +
-      '<a class="back" href="index.html">← Back to site</a><div class="card-stage rv">' + card + actions + '</div>' +
-      '<div class="two" style="margin-top:80px"><div class="rv"><div class="sub-h">Summary</div><div class="prose">' + D.about.paragraphs.map(function (p) { return '<div>' + p + '</div>'; }).join('') + '</div>' +
-      '<div class="sub-h" style="margin-top:40px">Research</div><div class="cards">' + research + '</div></div>' +
-      '<div class="rv"><div class="sub-h">Experience</div><div class="tl">' + D.experience.items.map(function (e) { return tlItem(slim(e)); }).join('') + '</div>' +
-      '<div class="sub-h" style="margin-top:30px">Education</div><div class="tl">' + D.credentials.education.map(function (e) { return tlItem(slim(e)); }).join('') + '</div></div></div>' +
-      '<div class="sub-h rv" style="margin-top:50px">Skills</div><div class="sk-grid rv">' + skills + '</div>' +
-      '<div class="sub-h rv" style="margin-top:50px">Find me online</div><div class="chips rv">' + links + '</div></div>';
-
-    $('#vcf').onclick = function () {
-      var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Addanki Tirumala;Vishnu Vardhan;;;', 'FN:Vishnu Vardhan Addanki Tirumala', 'ORG:University of Agder', 'TITLE:University Research Assistant',
-        'EMAIL;TYPE=INTERNET:' + D.contact.email, 'URL:https://vishnu-add.github.io/', 'URL:' + LI, 'URL:https://github.com/Vishnu-add',
-        'NOTE:AI researcher and engineer. Vision-language models\\, interpretable ML\\, edge AI and agentic systems.', 'END:VCARD'].join('\r\n');
-      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' })); a.download = 'Vishnu_Vardhan_Addanki_Tirumala.vcf';
-      document.body.appendChild(a); a.click(); a.remove();
-    };
-    $('#copyli').onclick = function () {
-      var b = this, done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy LinkedIn link'; }, 1600); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LI).then(done, function () { fallback(); });
-      else fallback();
-      function fallback() { var t = document.createElement('textarea'); t.value = LI; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { b.textContent = LI; } t.remove(); }
-    };
+    document.title = 'Profile — Vishnu Vardhan Addanki Tirumala';
+    var rows = [
+      ['mailto:' + D.contact.email, D.contact.email],
+      ['https://vishnu-add.github.io', 'vishnu-add.github.io'],
+      ['https://www.linkedin.com/in/a-vishnu-vardhan', 'linkedin.com/in/a-vishnu-vardhan'],
+      ['https://github.com/Vishnu-add', 'github.com/Vishnu-add']
+    ].map(function (x) { return '<li><a href="' + x[0] + '"' + (x[0].indexOf('mailto:') ? ' target="_blank" rel="noopener"' : '') + '>' + x[1] + '</a></li>'; }).join('');
+    $('#app').innerHTML = '<div class="wrap page-pad profile-page"><div class="rv">' +
+      '<h1>Vishnu Vardhan Addanki Tirumala</h1>' +
+      '<p class="pf-edu">Masters in AI &amp; Data Science<br>Indian Institute of Information Technology Design &amp; Manufacturing (IIITDM) Kurnool, India<br>Exchange at University of Agder (UiA), Norway</p>' +
+      '<ul class="pf-links">' + rows + '</ul></div></div>';
   }
 
   /* ------------------------------------------------------------ effects */
