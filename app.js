@@ -674,7 +674,7 @@
       '<div class="sub-h rv" style="margin-top:50px">Find me online</div><div class="chips rv">' + links + '</div></div>';
 
     $('#vcf').onclick = function () {
-      var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Addanki Tirumala;Vishnu Vardhan;;;', 'FN:Vishnu Vardhan Addanki Tirumala', 'ORG:University of Agder', 'TITLE:University Research Assistant',
+      var v = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Addanki Tirumala;Vishnu Vardhan;;;', 'FN:Vishnu Vardhan Addanki Tirumala', 'ORG:University of Agder', 'TITLE:Masters in AI & Data Science',
         'EMAIL;TYPE=INTERNET:' + D.contact.email, 'URL:https://vishnu-add.github.io/', 'URL:' + LI, 'URL:https://github.com/Vishnu-add',
         'NOTE:AI researcher and engineer. Vision-language models\\, interpretable ML\\, edge AI and agentic systems.', 'END:VCARD'].join('\r\n');
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' })); a.download = 'Vishnu_Vardhan_Addanki_Tirumala.vcf';
